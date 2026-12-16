@@ -1,0 +1,136 @@
+{
+  "title": "MAJORKA & AWE TOURNAMENT S5",
+  "prizeText": "$180",
+  "organizerUrl": "https://t.me/awe_tournament",
+  "description": "Регистрация, списки групп и итоги — в Telegram организатора: https://t.me/awe_tournament",
+  "externalKey": "tg:awe_tournament:majorka-awe-tournament-s5:20261207",
+  "capacity": 18,
+  "requireProof": false,
+  "stages": [
+    {
+      "name": "Qualifications",
+      "advancePerGroup": 6,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-07T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-07T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-08T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-08T18:00:00Z"
+        },
+        {
+          "name": "B2",
+          "startsAt": "2026-12-08T20:59:00Z"
+        },
+        {
+          "name": "C",
+          "startsAt": "2026-12-09T15:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-09T18:00:00Z"
+        },
+        {
+          "name": "D",
+          "startsAt": "2026-12-10T15:00:00Z"
+        },
+        {
+          "name": "D1",
+          "startsAt": "2026-12-10T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Quarterfinals",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-11T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-11T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-12T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-12T18:00:00Z"
+        },
+        {
+          "name": "D1",
+          "startsAt": "2026-12-13T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Semi-final",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-14T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-14T18:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-15T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "advancePerGroup": null,
+      "gamesCount": 5,
+      "maps": [
+        "Erangel",
+        "Rondo",
+        "Miramar",
+        "Erangel",
+        "Rondo"
+      ],
+      "groups": [
+        {
+          "name": "Final",
+          "startsAt": "2026-12-18T18:00:00Z"
+        }
+      ]
+    }
+  ]
+}

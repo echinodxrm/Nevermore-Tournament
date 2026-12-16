@@ -1,0 +1,24 @@
+# Caddy перед сайтом: сам получает и продлевает HTTPS-сертификат (Let's Encrypt).
+# Замените nevermore.example.com на свой домен (A-запись домена → IP сервера).
+nevermore.example.com {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:3000 {
+		# Настоящий IP посетителя для лимитов входа (сайт читает X-Real-IP при TRUST_PROXY_HEADERS=true).
+		# Заголовок перезаписывается: подставить свой IP снаружи нельзя.
+		header_up X-Real-IP {remote_host}
+	}
+
+	# Служебные эндпоинты бота наружу не публикуются (бот слушает только 127.0.0.1)
+	log {
+		output file /var/log/caddy/nevermore.log {
+			roll_size 20mb
+			roll_keep 5
+		}
+	}
+}
+
+# www → основной домен
+www.nevermore.example.com {
+	redir https://nevermore.example.com{uri} permanent
+}

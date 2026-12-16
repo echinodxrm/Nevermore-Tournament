@@ -1,0 +1,92 @@
+{
+  "title": "MOON LIGHT TOURNAMENT",
+  "prizeText": "$110",
+  "organizerUrl": "https://t.me/MOON_LIGHT_TOURNAMENT",
+  "description": "Обязательная подписка для всех игроков:\n• MOON LIGHT — https://t.me/moon_light_org\n• NAGA SAKI PUBG — https://t.me/naga_saki_pubg\n• SQUIZYY SHOP — https://t.me/squizyyshop\n• 𝐌𝐀𝐃𝐀𝐑𝐀 𝐒𝐇𝐎𝐏 — https://t.me/madarashoppd\n• KENNMA 100 damage — https://t.me/i_am_kennma\n• Змеиные шипелки — https://t.me/hebi1i\n\nРегистрация, списки групп и итоги — в Telegram организатора: https://t.me/MOON_LIGHT_TOURNAMENT",
+  "externalKey": "tg:moon_light_tournament:moon-light-tournament:20261204",
+  "capacity": 18,
+  "requireProof": true,
+  "stages": [
+    {
+      "name": "Qualifications",
+      "advancePerGroup": 6,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-04T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-04T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-05T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-05T18:00:00Z"
+        },
+        {
+          "name": "B2",
+          "startsAt": "2026-12-05T21:00:00Z"
+        },
+        {
+          "name": "C",
+          "startsAt": "2026-12-06T15:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-06T18:00:00Z"
+        },
+        {
+          "name": "D",
+          "startsAt": "2026-12-07T15:00:00Z"
+        },
+        {
+          "name": "D1",
+          "startsAt": "2026-12-07T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Quarterfinals",
+      "advancePerGroup": null,
+      "gamesCount": 4,
+      "maps": [],
+      "groups": []
+    },
+    {
+      "name": "Semi-final",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [],
+      "groups": []
+    },
+    {
+      "name": "Final",
+      "advancePerGroup": null,
+      "gamesCount": 5,
+      "maps": [
+        "Erangel",
+        "Rondo",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "Final",
+          "startsAt": "2026-12-14T14:00:00Z"
+        }
+      ]
+    }
+  ]
+}

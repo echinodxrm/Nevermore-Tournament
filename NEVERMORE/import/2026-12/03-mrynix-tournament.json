@@ -1,0 +1,128 @@
+{
+  "title": "MRYNIX TOURNAMENT",
+  "prizeText": "$120",
+  "organizerUrl": "https://t.me/mrytournaments",
+  "description": "Регистрация, списки групп и итоги — в Telegram организатора: https://t.me/mrytournaments",
+  "externalKey": "tg:mrytournaments:mrynix-tournament:20261130",
+  "capacity": 18,
+  "requireProof": false,
+  "stages": [
+    {
+      "name": "Qualifications",
+      "advancePerGroup": 7,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Rondo"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-11-30T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-11-30T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-01T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-01T18:00:00Z"
+        },
+        {
+          "name": "C",
+          "startsAt": "2026-12-02T15:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-02T18:00:00Z"
+        },
+        {
+          "name": "D",
+          "startsAt": "2026-12-03T15:00:00Z"
+        },
+        {
+          "name": "D1",
+          "startsAt": "2026-12-03T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Quarterfinals",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-04T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-04T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-05T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-05T18:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-06T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Semi-final",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-08T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-08T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "advancePerGroup": null,
+      "gamesCount": 5,
+      "maps": [
+        "Erangel",
+        "Rondo",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "Final",
+          "startsAt": "2026-12-10T18:00:00Z"
+        }
+      ]
+    }
+  ]
+}

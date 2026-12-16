@@ -1,0 +1,10 @@
+# Запуск бота на VPS: docker compose up -d --build (файл .env рядом).
+# Второй экземпляр не стартует: аренда bot_runtime_lock в БД.
+services:
+  tgbot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:8081:8081"

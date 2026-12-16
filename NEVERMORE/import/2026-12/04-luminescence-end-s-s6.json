@@ -1,0 +1,118 @@
+{
+  "title": "LUMINESCENCE END’S S6",
+  "prizeText": "$185",
+  "organizerUrl": "https://t.me/LuminescenceTour",
+  "description": "Турнир без пруфов, регистрация на сервере)\n\nРегистрация, списки групп и итоги — в Telegram организатора: https://t.me/LuminescenceTour",
+  "externalKey": "tg:luminescencetour:luminescence-end-s-s6:20261203",
+  "capacity": 18,
+  "requireProof": false,
+  "stages": [
+    {
+      "name": "Qualifications",
+      "advancePerGroup": 9,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-03T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-03T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-04T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-04T18:00:00Z"
+        },
+        {
+          "name": "B2",
+          "startsAt": "2026-12-04T21:00:00Z"
+        },
+        {
+          "name": "C",
+          "startsAt": "2026-12-05T15:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-05T18:00:00Z"
+        },
+        {
+          "name": "D",
+          "startsAt": "2026-12-06T15:00:00Z"
+        },
+        {
+          "name": "D1",
+          "startsAt": "2026-12-06T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Quarterfinals",
+      "advancePerGroup": 4,
+      "gamesCount": 4,
+      "maps": [
+        "Erangel",
+        "Miramar",
+        "Rondo",
+        "Erangel"
+      ],
+      "groups": [
+        {
+          "name": "A",
+          "startsAt": "2026-12-07T15:00:00Z"
+        },
+        {
+          "name": "A1",
+          "startsAt": "2026-12-07T18:00:00Z"
+        },
+        {
+          "name": "B",
+          "startsAt": "2026-12-08T15:00:00Z"
+        },
+        {
+          "name": "B1",
+          "startsAt": "2026-12-08T18:00:00Z"
+        },
+        {
+          "name": "C1",
+          "startsAt": "2026-12-09T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "Semi-final",
+      "advancePerGroup": 3,
+      "gamesCount": 4,
+      "maps": [],
+      "groups": []
+    },
+    {
+      "name": "Final",
+      "advancePerGroup": null,
+      "gamesCount": 5,
+      "maps": [
+        "Erangel",
+        "Rondo",
+        "Miramar",
+        "Erangel",
+        "Rondo"
+      ],
+      "groups": [
+        {
+          "name": "Final",
+          "startsAt": "2026-12-11T14:00:00Z"
+        }
+      ]
+    }
+  ]
+}
