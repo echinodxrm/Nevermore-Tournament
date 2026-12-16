@@ -4,7 +4,7 @@
 
 # Nevermore
 
-**Платформа для турниров PUBG Mobile: сайт, панель организатора, Telegram Mini App и бот.**
+**A platform for PUBG Mobile tournaments: public website, organizer panel, Telegram Mini App and bot.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -17,121 +17,121 @@
 
 ---
 
-## О проекте
+## About
 
-Nevermore закрывает весь цикл турнира: организатор создаёт турнир и стадии, команды регистрируются, игроки видят расписание и таблицы, результаты автоматически публикуются в Telegram, а зрителю остаётся открыть сайт или Mini App.
+Nevermore covers the whole tournament cycle: organizers create tournaments and stages, teams register, players see schedules and standings, results are published to Telegram automatically, and viewers just open the website or the Mini App.
 
-Проект состоит из двух частей с общей базой данных:
+The project has two parts that share one database:
 
-| Папка | Что это | Стек |
+| Folder | What it is | Stack |
 |---|---|---|
-| [`NEVERMORE/`](NEVERMORE) | Публичный сайт, панель управления, Telegram Mini App, API | Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase |
-| [`TGBOT/`](TGBOT) | Telegram-бот: команды организаторов, очередь отправки, регистрация, бэкапы | Node.js 22, TypeScript |
+| [`NEVERMORE/`](NEVERMORE) | Public website, management panel, Telegram Mini App, API | Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase |
+| [`TGBOT/`](TGBOT) | Telegram bot: organizer commands, send queue, registration, backups | Node.js 22, TypeScript |
 
-Сайт никогда не вызывает Telegram API напрямую: он ставит задачи в очередь `bot_outbox` в базе, а бот забирает их и отправляет. Так сайт остаётся быстрым, а сбой Telegram не ломает турнир.
+The website never calls the Telegram API directly. It puts jobs into the `bot_outbox` queue in the database, and the bot picks them up and sends them. This keeps the site fast, and a Telegram outage does not break a tournament.
 
-## Возможности
+## Features
 
-**Для организаторов**
-- Турниры, стадии, группы, слоты; библиотека команд с проверкой дублей и логотипами.
-- Результаты игр: ручной ввод с черновиком, ревизиями и откатом, импорт из Excel, CSV и ссылки на Google Таблицу, экспорт в CSV.
-- Очки, тай-брейки, судьи и помощники, жалобы на результаты, роли и права.
-- Шаблоны таблиц и картинок итогов, свои шрифты с проверкой кириллицы; быстрая картинка результатов через Claude Haiku.
-- Быстрое создание турнира и перенос из текста объявления (сайт, Mini App и бот: `/newtour`, `/transfer`, `/reglink`).
-- Оплаты слотов с чеками, рассылки, реклама (баннер + ссылка, место выбирает владелец).
+**For organizers**
+- Tournaments, stages, groups and slots; a team library with duplicate checks and logos.
+- Game results: manual entry with drafts, revisions and rollback; import from Excel, CSV or a Google Sheets link; CSV export.
+- Points, tiebreakers, judges and assistants, result disputes, roles and permissions.
+- Standings and result-image templates, custom fonts with Cyrillic checks; fast result images via Claude Haiku.
+- Quick tournament creation and transfer from an announcement text (website, Mini App and bot: `/newtour`, `/transfer`, `/reglink`).
+- Slot payments with receipts, broadcasts, ads (banner + link, placement chosen by the owner).
 
-**Для игроков и зрителей**
-- Каталог турниров: идут, регистрация, ждут итогов, прошедшие; живые таблицы групп.
-- Telegram Mini App: главная игрока, часы, выбор часового пояса, регистрация, билет команды.
-- Вход на сайт через бота, местное время рядом с МСК.
-- Новогодний адвент: календарь, значки, промокоды, проверяемый розыгрыш.
+**For players and viewers**
+- Tournament catalog: live, registration, awaiting results, past; live group standings.
+- Telegram Mini App: player home, clock, timezone picker, registration, team ticket.
+- Website login through the bot, local time shown next to MSK.
+- New Year advent: calendar, badges, promo codes, a verifiable prize draw.
 
-**Telegram-бот**
-- Привязка организатора (`/link`), тимлисты (`/teamlist`), итоги (`/results`), ID и пароли лобби (`/id`), приём пруфов и автоматическая регистрация (`/proof`, `/autoreg`).
-- Личное сообщение капитану после регистрации (в боте или ссылкой на чат капитана, по выбору).
-- Очередь с приоритетами, склейкой, паузами по чатам и аварийными выключателями.
-- Ежедневный бэкап базы: файл сохраняется в папку и приходит владельцу в Telegram.
+**Telegram bot**
+- Organizer linking (`/link`), team lists (`/teamlist`), results (`/results`), lobby IDs and passwords (`/id`), proof intake and automatic registration (`/proof`, `/autoreg`).
+- A direct message to the captain after registration (in the bot, or a link to the captain chat, as the captain chooses).
+- Queue with priorities, message merging, per-chat pauses and emergency switches.
+- Daily database backup: the file is saved to a folder and sent to the owner in Telegram.
 
-**Оформление**
-- Сезонные темы (Новый год, 14 февраля, Наурыз, Пасха, Хэллоуин): вручную или по датам, маскот загружается владельцем.
+**Look and feel**
+- Seasonal themes (New Year, Valentine's Day, Nauryz, Easter, Halloween): manual or by dates, with a mascot uploaded by the owner.
 
-## Архитектура
+## Architecture
 
 ```
- Зритель / организатор ──► Сайт и панель (Next.js) ──┐
- Telegram Mini App ──────► API сайта                  ├──► Supabase (PostgreSQL + Storage)
-                                                      │          ▲
-                       Telegram ◄── Бот (Node 22) ────┘──────────┘
-                                    очередь bot_outbox
+ Viewer / organizer ──► Website and panel (Next.js) ──┐
+ Telegram Mini App ───► Website API                    ├──► Supabase (PostgreSQL + Storage)
+                                                       │          ▲
+                       Telegram ◄── Bot (Node 22) ─────┘──────────┘
+                                    bot_outbox queue
 ```
 
-- Один идемпотентный файл миграции: [`NEVERMORE/supabase/supabase_migration.sql`](NEVERMORE/supabase/supabase_migration.sql); его можно выполнять повторно.
-- Доступ к данным только через сервер; у таблиц включён RLS, ключ `service_role` в браузер не попадает.
-- Подробности: [`ARCHITECTURE.md`](NEVERMORE/docs/ARCHITECTURE.md), [`SECURITY.md`](NEVERMORE/docs/SECURITY.md).
+- One idempotent migration file: [`NEVERMORE/supabase/supabase_migration.sql`](NEVERMORE/supabase/supabase_migration.sql); it is safe to run repeatedly.
+- Data is accessed only through the server; row-level security is enabled on tables, and the `service_role` key never reaches the browser.
+- Details: [`ARCHITECTURE.md`](NEVERMORE/docs/ARCHITECTURE.md), [`SECURITY.md`](NEVERMORE/docs/SECURITY.md).
 
-## Быстрый старт
+## Quick start
 
-Нужны Node.js 22+ и проект в [Supabase](https://supabase.com).
+Requires Node.js 22+ and a [Supabase](https://supabase.com) project.
 
 ```bash
-# 1. База: Supabase → SQL Editor → выполнить NEVERMORE/supabase/supabase_migration.sql
+# 1. Database: Supabase → SQL Editor → run NEVERMORE/supabase/supabase_migration.sql
 
-# 2. Сайт
+# 2. Website
 cd NEVERMORE
-cp .env.example .env          # заполнить ключи Supabase и секреты
+cp .env.example .env          # fill in the Supabase keys and secrets
 npm install
 node --env-file=.env scripts/create-owner.script.ts --username owner
 npm run dev                   # http://localhost:3000
 
-# 3. Бот (в другом терминале)
+# 3. Bot (in another terminal)
 cd TGBOT
-cp .env.example .env          # токен бота, ключи Supabase, тот же INTERNAL_API_SECRET
+cp .env.example .env          # bot token, Supabase keys, the same INTERNAL_API_SECRET
 npm install
 npm start
 ```
 
-Для продакшена: `npm run build`, затем `npm start`. Порядок запуска и проверки перед открытием для людей: [`LAUNCH_CHECKLIST.md`](NEVERMORE/docs/LAUNCH_CHECKLIST.md).
+For production: `npm run build`, then `npm start`. Launch order and pre-release checks: [`LAUNCH_CHECKLIST.md`](NEVERMORE/docs/LAUNCH_CHECKLIST.md).
 
-## Проверки
+## Checks
 
 ```bash
-# сайт
+# website
 npm run typecheck && npm run lint && npm test
-npm run test:db      # интеграционные тесты на PostgreSQL (нужны bash и psql)
+npm run test:db      # integration tests on PostgreSQL (needs bash and psql)
 
-# бот
+# bot
 npx tsc --noEmit && npm run check
 ```
 
-## Структура
+## Structure
 
 ```
 NEVERMORE/
-  src/app/         страницы сайта, панель, Mini App, API
-  src/features/    предметные модули (турниры, слоты, результаты, адвент, реклама, темы…)
-  src/lib/         безопасность, i18n, клиенты
-  supabase/        миграция базы
-  tests/           юнит- и SQL-тесты
-  docs/            архитектура, безопасность, чек-лист запуска
-  import/          планы переноса турниров (структура без количества команд)
+  src/app/         website pages, panel, Mini App, API
+  src/features/    domain modules (tournaments, slots, results, advent, ads, themes…)
+  src/lib/         security, i18n, clients
+  supabase/        database migration
+  tests/           unit and SQL tests
+  docs/            architecture, security, launch checklist
+  import/          tournament transfer plans (structure only, no team counts)
 TGBOT/
-  src/             команды, очередь, регистрация, бэкапы
+  src/             commands, queue, registration, backups
   tests/
 ```
 
-## Безопасность
+## Security
 
-- Секреты (`.env`, ключи Supabase, токен бота) в репозиторий не попадают; образцы лежат в `.env.example`.
-- Входные данные проверяются zod-схемами, ссылки принимаются только по `https://`.
-- Подпись `initData` Mini App, HMAC между сайтом и ботом, CSP и защитные заголовки, ограничение частоты запросов.
-- Если ключи где-то публиковались, перевыпустите их до запуска.
+- Secrets (`.env`, Supabase keys, the bot token) are never committed; samples live in `.env.example`.
+- Input is validated with zod schemas; links are accepted only over `https://`.
+- Mini App `initData` signature check, HMAC between the website and the bot, CSP and security headers, rate limiting.
+- If any key was ever exposed, rotate it before launch.
 
-## Документация
+## Documentation
 
-- [`NEVERMORE/README.md`](NEVERMORE/README.md): команды сайта и история этапов
-- [`TGBOT/README.md`](TGBOT/README.md): команды и настройка бота
-- [`NEVERMORE/docs/`](NEVERMORE/docs): архитектура, безопасность, чек-лист запуска
+- [`NEVERMORE/README.md`](NEVERMORE/README.md): website commands and stage history
+- [`TGBOT/README.md`](TGBOT/README.md): bot commands and setup
+- [`NEVERMORE/docs/`](NEVERMORE/docs): architecture, security, launch checklist
 
-## Лицензия
+## License
 
-Лицензия пока не выбрана: код закрыт, все права сохранены за автором.
+No license has been chosen yet: the code is closed and all rights are reserved by the author.
